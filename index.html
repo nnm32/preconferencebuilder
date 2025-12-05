@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conference Pre-Planning Tool</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 20px;
+        max-width: 850px;
+        margin: auto;
+    }
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+    .section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 8px;
+    }
+    button {
+        padding: 12px 20px;
+        background: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #004c99;
+    }
+    .small-label {
+        font-weight: bold;
+        margin-top: 15px;
+        display: block;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>📝 Conference Pre-Planning Dashboard</h1>
+
+<div class="section">
+    <h2>⭐ Your Top 3 Must-Attend Sessions</h2>
+    <textarea id="sessions" rows="5" placeholder="List your 3 key sessions here..."></textarea>
+</div>
+
+<div class="section">
+    <h2>👥 People You Want to Meet (5)</h2>
+    <textarea id="people" rows="5" placeholder="List speakers, panelists, peers, etc..."></textarea>
+</div>
+
+<div class="section">
+    <h2>❓ Prepared Questions</h2>
+    <textarea id="questions" rows="5" placeholder="List thoughtful questions you want to ask..."></textarea>
+</div>
+
+<div class="section">
+    <button onclick="savePlan()">Save My Plan</button>
+    <button onclick="clearPlan()" style="background:#aa0000; margin-left:10px;">Clear Everything</button>
+</div>
+
+<script>
+// Load saved data when page opens
+window.onload = function() {
+    document.getElementById("sessions").value = localStorage.getItem("sessions") || "";
+    document.getElementById("people").value = localStorage.getItem("people") || "";
+    document.getElementById("questions").value = localStorage.getItem("questions") || "";
+};
+
+// Save to localStorage
+function savePlan() {
+    localStorage.setItem("sessions", document.getElementById("sessions").value);
+    localStorage.setItem("people", document.getElementById("people").value);
+    localStorage.setItem("questions", document.getElementById("questions").value);
+    alert("Your conference plan has been saved!");
+}
+
+// Clear all saved data
+function clearPlan() {
+    localStorage.removeItem("sessions");
+    localStorage.removeItem("people");
+    localStorage.removeItem("questions");
+    location.reload();
+}
+</script>
+
+</body>
+</html>
